@@ -1,0 +1,3 @@
+Professional Summary:
+Computer applications graduate skilled in Python, SQL, Django, Flask, REST APIs, and Scikit-Learn.
+Experienced in backend development, relational database design, data preprocessing, and text classification workflows using Jupyter Notebook.
