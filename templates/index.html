@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block page_title %}KareerIQ{% endblock %}
+
+{% block main_body %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-1">KareerIQ</h1>
+        <p class="text-muted mb-4">Smart Resume Analysis, Career Pathing &amp; Interview Prep</p>
+
+        <form action="{{ url_for('run_evaluation') }}" method="POST" enctype="multipart/form-data">
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <label class="form-label">Applicant Name</label>
+              <input type="text" name="applicant_name" class="form-control" placeholder="e.g., Shreyas Vanage" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Desired Role</label>
+              <select name="desired_role" class="form-select">
+                {% for track in available_tracks %}
+                  <option value="{{ track }}">{{ track }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">CGPA (0–10)</label>
+              <input type="number" step="0.01" min="0" max="10" name="academic_cgpa" value="8.44" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Upload Resume (.pdf or .txt)</label>
+            <input type="file" name="resume_file" accept=".pdf,.txt" class="form-control" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Or Paste Resume / Technical Skills</label>
+            <textarea name="resume_text" rows="5" class="form-control" placeholder="Paste your technical skills, projects, or resume summary here..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary px-4">Evaluate Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h2 class="h6 mb-3">Recent Evaluations</h2>
+        {% if recent_reports %}
+          <div class="list-group list-group-flush">
+            {% for item in recent_reports %}
+              <a href="{{ url_for('report_detail', report_id=item['report_id']) }}" class="list-group-item list-group-item-action px-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>{{ item['applicant_name'] }}</strong>
+                  <span class="badge bg-success">{{ item['readiness_pct'] }}%</span>
+                </div>
+                <small class="text-muted">{{ item['desired_role'] }} &middot; {{ item['recorded_at'] }}</small>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted small mb-0">No saved reports yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

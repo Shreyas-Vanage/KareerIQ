@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block page_title %}Saved Records — KareerIQ{% endblock %}
+
+{% block main_body %}
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <h1 class="h4 mb-3">Saved Candidate Reports</h1>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Applicant</th>
+            <th>Desired Role</th>
+            <th>ML Recommended Track</th>
+            <th>Readiness</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in all_reports %}
+            <tr>
+              <td>{{ row['report_id'] }}</td>
+              <td>{{ row['applicant_name'] }}</td>
+              <td>{{ row['desired_role'] }}</td>
+              <td>{{ row['recommended_track'] }}</td>
+              <td><span class="badge bg-primary">{{ row['readiness_pct'] }}%</span></td>
+              <td class="text-muted small">{{ row['recorded_at'] }}</td>
+              <td><a href="{{ url_for('report_detail', report_id=row['report_id']) }}" class="btn btn-sm btn-outline-primary">View Report</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
